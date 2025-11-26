@@ -5,125 +5,618 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SportPro - Тренировки и Питание</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #f5f5f5; }
-        
-        .header { 
-            background: #2c3e50; 
-            color: white; 
-            padding: 2rem; 
-            text-align: center; 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
-        .nav { 
-            background: #34495e; 
-            padding: 1rem; 
-            text-align: center; 
+
+        body {
+            background: linear-gradient(135deg, #0f1b2d 0%, #1a2b3c 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
         }
-        
-        .nav a { 
-            color: white; 
-            text-decoration: none; 
-            margin: 0 1rem; 
-            padding: 0.5rem 1rem; 
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-        
-        .nav a:hover { background: #3498db; border-radius: 5px; }
-        
-        .container { 
-            max-width: 800px; 
-            margin: 2rem auto; 
-            padding: 0 1rem; 
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
-        
-        .card { 
-            background: white; 
-            padding: 1.5rem; 
-            margin-bottom: 1rem; 
-            border-radius: 10px; 
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4fc3f7;
+            margin-bottom: 0.5rem;
         }
-        
-        .exercise { border-left: 4px solid #3498db; }
-        .nutrition { border-left: 4px solid #e74c3c; }
-        .progress { border-left: 4px solid #2ecc71; }
-        
-        h2 { color: #2c3e50; margin-bottom: 1rem; }
-        h3 { color: #3498db; margin: 1rem 0 0.5rem 0; }
-        
-        ul { padding-left: 1.5rem; }
-        li { margin-bottom: 0.5rem; }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #4fc3f7;
+            color: #0f1b2d;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 3rem 0;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            color: #4fc3f7;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #4fc3f7;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(79, 195, 247, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card-title {
+            color: #4fc3f7;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .exercise-list {
+            list-style: none;
+        }
+
+        .exercise-item {
+            background: rgba(255,255,255,0.1);
+            margin: 0.8rem 0;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #4fc3f7;
+        }
+
+        .exercise-name {
+            font-weight: bold;
+            color: #4fc3f7;
+            display: block;
+        }
+
+        .exercise-details {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.3rem;
+        }
+
+        /* Difficulty badges */
+        .difficulty {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .easy { background: #4caf50; }
+        .medium { background: #ff9800; }
+        .hard { background: #f44336; }
+
+        /* Nutrition */
+        .meal-plan {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+
+        .meal-time {
+            color: #4fc3f7;
+            font-weight: bold;
+            margin: 1.5rem 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .meal-time:first-child {
+            margin-top: 0;
+        }
+
+        /* Supplements */
+        .supplements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .supplement-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #4fc3f7;
+        }
+
+        /* Progress */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4fc3f7;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 195, 247, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0,0,0,0.3);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                gap: 1rem;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>🏋️ SportPro</h1>
-        <p>Твой персональный тренер</p>
-    </div>
-    
-    <div class="nav">
-        <a href="#home">Главная</a>
-        <a href="#workout">Тренировки</a>
-        <a href="#nutrition">Питание</a>
-        <a href="#progress">Прогресс</a>
-    </div>
-    
-    <div class="container">
-        <div id="home">
-            <div class="card">
-                <h2>Добро пожаловать!</h2>
-                <p>Это ваш персональный сайт для тренировок на турнике, брусьях и отжиманий.</p>
-            </div>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">🏋️ SPORTPRO</div>
+            <div class="tagline">Твой персональный тренер по уличному спорту</div>
         </div>
-        
-        <div id="workout">
-            <div class="card exercise">
-                <h2>💪 Программа Тренировок</h2>
-                
-                <h3>Турник</h3>
-                <ul>
-                    <li>Подтягивания широким хватом - 4х8-12</li>
-                    <li>Подтягивания обратным хватом - 4х8-12</li>
-                    <li>Подъем ног в висе - 3х15-20</li>
-                </ul>
-                
-                <h3>Брусья</h3>
-                <ul>
-                    <li>Отжимания на брусьях - 4х10-15</li>
-                    <li>Уголок на брусьях - 3х30 сек</li>
-                </ul>
-            </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <a href="#home" class="nav-link active">Главная</a>
+            <a href="#workout" class="nav-link">Тренировки</a>
+            <a href="#nutrition" class="nav-link">Питание</a>
+            <a href="#progress" class="nav-link">Прогресс</a>
         </div>
-        
-        <div id="nutrition">
-            <div class="card nutrition">
-                <h2>🍎 Питание и БАДы</h2>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            
+            <!-- Home Section -->
+            <section id="home" class="section">
+                <h2 class="section-title">Добро пожаловать!</h2>
                 
-                <h3>Дневной рацион</h3>
-                <ul>
-                    <li><strong>Завтрак:</strong> Овсянка + банан + протеин</li>
-                    <li><strong>Обед:</strong> Гречка + куриная грудка + овощи</li>
-                    <li><strong>Ужин:</strong> Рыба + салат + авокадо</li>
-                </ul>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3 class="card-title">🎯 О проекте</h3>
+                        <p>SportPro - это твой персональный помощник в мире уличного спорта. Мы поможем тебе достичь максимальных результатов в тренировках на турнике и брусьях.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="card-title">🔥 Сегодняшняя тренировка</h3>
+                        <ul class="exercise-list">
+                            <li class="exercise-item">
+                                <span class="exercise-name">Подтягивания широким хватом</span>
+                                <span class="exercise-details">4 подхода × 8-12 повторений</span>
+                            </li>
+                            <li class="exercise-item">
+                                <span class="exercise-name">Отжимания на брусьях</span>
+                                <span class="exercise-details">4 подхода × 10-15 повторений</span>
+                            </li>
+                            <li class="exercise-item">
+                                <span class="exercise-name">Подъем ног в висе</span>
+                                <span class="exercise-details">3 подхода × 15-20 повторений</span>
+                            </li>
+                        </ul>
+                        <button class="btn" onclick="scrollToSection('workout')">Начать тренировку</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workout Section -->
+            <section id="workout" class="section">
+                <h2 class="section-title">💪 Программа Тренировок</h2>
                 
-                <h3>Спортивные добавки</h3>
-                <ul>
-                    <li>Сывороточный протеин - после тренировки</li>
-                    <li>Креатин - 5г в день</li>
-                    <li>BCAA - во время тренировки</li>
-                </ul>
-            </div>
+                <div class="cards-grid">
+                    <!-- Турник -->
+                    <div class="card">
+                        <h3 class="card-title">📈 Упражнения на турнике</h3>
+                        <ul class="exercise-list">
+                            <li class="exercise-item">
+                                <span class="exercise-name">Подтягивания широким хватом</span>
+                                <span class="exercise-details">Спина + плечи | 4×8-12</span>
+                                <span class="difficulty medium">Средний</span>
+                            </li>
+                            <li class="exercise-item">
+                                <span class="exercise-name">Подтягивания обратным хватом</span>
+                                <span class="exercise-details">Бицепсы + спина | 4×8-12</span>
+                                <span class="difficulty medium">Средний</span>
+                            </li>
+                            <li class="exercise-item">
+                                <span class="exercise-name">Подъем ног в висе</span>
+                                <span class="exercise-details">Пресс + хват | 3×15-20</span>
+                                <span class="difficulty hard">Сложный</span>
+                            </li>
+                            <li class="exercise-item">
+                                <span class="exercise-name">Выход силой</span>
+                                <span class="exercise-details">Взрывная сила | 3×3-8</span>
+                                <span class="difficulty hard">Сложный</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Брусья -->
+                    <div class="card">
+                        <h3 class="card-title">💥 Упражнения на брусьях</h3>
+                        <ul class="exercise-list">
+                            <li class="exercise-item">
+                                <span class="exercise-name">Отжимания на брусьях</span>
+                                <span class="exercise-details">Грудь + трицепсы | 4×10-15</span>
+                                <span class="difficulty medium">Средний</span>
+                            </li>
+                            <li class="exercise-item">
+                                <span class="exercise-name">Уголок на брусьях</span>
+                                <span class="exercise-details">Пресс + статика | 3×30 сек</span>
+                                <span class="difficulty hard">Сложный</span>
+                            </li>
+                            <li class="exercise-item">
+                                <span class="exercise-name">Отжимания в наклоне</span>
+                                <span class="exercise-details">Акцент на грудь | 4×10-12</span>
+                                <span class="difficulty easy">Легкий</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Отжимания -->
+                    <div class="card">
+                        <h3 class="card-title">🚀 Виды отжиманий</h3>
+                        <ul class="exercise-list">
+                            <li class="exercise-item">
+                                <span class="exercise-name">Классические отжимания</span>
+                                <span class="exercise-details">База | 4×15-25</span>
+                                <span class="difficulty easy">Легкий</span>
+                            </li>
+                            <li class="exercise-item">
+                                <span class="exercise-name">Алмазные отжимания</span>
+                                <span class="exercise-details">Трицепсы | 4×10-15</span>
+                                <span class="difficulty medium">Средний</span>
+                            </li>
+                            <li class="exercise-item">
+                                <span class="exercise-name">Отжимания с хлопком</span>
+                                <span class="exercise-details">Взрывная сила | 4×8-12</span>
+                                <span class="difficulty hard">Сложный</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nutrition Section -->
+            <section id="nutrition" class="section">
+                <h2 class="section-title">🍎 Питание и БАДы</h2>
+                
+                <div class="card">
+                    <h3 class="card-title">📊 Дневной рацион (3200 ккал)</h3>
+                    
+                    <div class="meal-plan">
+                        <div class="meal-time">🍳 Завтрак (7:00) - 600 ккал</div>
+                        <ul>
+                            <li>Овсяная каша - 100г</li>
+                            <li>Бананы - 2 шт</li>
+                            <li>Сывороточный протеин - 30г</li>
+                            <li>Миндаль - 30г</li>
+                        </ul>
+
+                        <div class="meal-time">🍗 Обед (13:00) - 800 ккал</div>
+                        <ul>
+                            <li>Гречка - 150г</li>
+                            <li>Куриная грудка - 200г</li>
+                            <li>Овощной салат - 200г</li>
+                            <li>Оливковое масло - 1 ст.л.</li>
+                        </ul>
+
+                        <div class="meal-time">🐟 Ужин (19:00) - 600 ккал</div>
+                        <ul>
+                            <li>Лосось на пару - 200г</li>
+                            <li>Брокколи - 150г</li>
+                            <li>Авокадо - 1 шт</li>
+                            <li>Киноа - 100г</li>
+                        </ul>
+
+                        <div class="meal-time">🥛 Перекусы</div>
+                        <ul>
+                            <li>Творог 5% - 200г</li>
+                            <li>Протеиновый коктейль</li>
+                            <li>Фрукты по сезону</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="section-title">💊 Спортивные добавки</h3>
+                <div class="supplements-grid">
+                    <div class="supplement-card">
+                        <h4>💪 Сывороточный протеин</h4>
+                        <p><strong>Прием:</strong> После тренировки и утром</p>
+                        <p><strong>Дозировка:</strong> 30г на порцию</p>
+                        <p><strong>Эффект:</strong> Рост мышц, восстановление</p>
+                    </div>
+                    
+                    <div class="supplement-card">
+                        <h4>🧪 Креатин моногидрат</h4>
+                        <p><strong>Прием:</strong> Ежедневно, с соком</p>
+                        <p><strong>Дозировка:</strong> 5г в день</p>
+                        <p><strong>Эффект:</strong> Сила, выносливость</p>
+                    </div>
+                    
+                    <div class="supplement-card">
+                        <h4>🔬 BCAA</h4>
+                        <p><strong>Прием:</strong> Во время тренировки</p>
+                        <p><strong>Дозировка:</strong> 10г на тренировку</p>
+                        <p><strong>Эффект:</strong> Защита мышц</p>
+                    </div>
+                    
+                    <div class="supplement-card">
+                        <h4>💊 Витамин D3</h4>
+                        <p><strong>Прием:</strong> Утром с едой</p>
+                        <p><strong>Дозировка:</strong> 2000-5000 МЕ</p>
+                        <p><strong>Эффект:</strong> Иммунитет, тестостерон</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress" class="section">
+                <h2 class="section-title">📊 Мой Прогресс</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">42</span>
+                        <span class="stat-label">Подтягивания (макс)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">35</span>
+                        <span class="stat-label">Отжимания на брусьях</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">28</span>
+                        <span class="stat-label">Дней тренировок</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">75.5</span>
+                        <span class="stat-label">Вес (кг)</span>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3 class="card-title">✅ Последняя тренировка</h3>
+                        <p><strong>Дата:</strong> 15.12.2023</p>
+                        <p><strong>Тип:</strong> Турник + Брусья</p>
+                        <ul>
+                            <li>Подтягивания широким хватом: 4×10 ✅</li>
+                            <li>Отжимания на брусьях: 4×12 ✅</li>
+                            <li>Подъем ног в висе: 3×15 ✅</li>
+                            <li>Выход силой: 3×5 ✅</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="card-title">🎯 Цели на месяц</h3>
+                        <ul>
+                            <li>Подтягивания: 45 повторений</li>
+                            <li>Выход силой: 8 повторений</li>
+                            <li>Вес: 77 кг (сухая масса)</li>
+                            <li>Добавить 2 новых упражнения</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn">📝 Добавить результат</button>
+                    <button class="btn btn-secondary">🔄 Обновить прогресс</button>
+                </div>
+            </section>
         </div>
-        
-        <div id="progress">
-            <div class="card progress">
-                <h2>📊 Мой Прогресс</h2>
-                <p><strong>Подтягивания:</strong> 42 повторения</p>
-                <p><strong>Отжимания на брусьях:</strong> 35 повторений</p>
-                <p><strong>Вес:</strong> 75.5 кг</p>
-                <p><strong>Тренировок:</strong> 28 дней</p>
-            </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>🏋️ SportPro - Твой путь к идеальной форме</p>
+            <p>© 2023 Создано с ❤️ для уличных спортсменов</p>
         </div>
-    </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Navigation active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Scroll to section
+                const sectionId = this.getAttribute('href').substring(1);
+                scrollToSection(sectionId);
+            });
+        });
+
+        // Update progress stats (example functionality)
+        function updateStats() {
+            const stats = {
+                pullups: 42,
+                dips: 35,
+                days: 28,
+                weight: 75.5
+            };
+            
+            // Here you can add functionality to update stats
+            console.log('Stats updated:', stats);
+            alert('Прогресс обновлен!');
+        }
+
+        // Add workout result
+        function addResult() {
+            const exercise = prompt('Введите упражнение:');
+            const reps = prompt('Введите количество повторений:');
+            
+            if (exercise && reps) {
+                alert(`Добавлено: ${exercise} - ${reps} повторений`);
+            }
+        }
+
+        // Attach event listeners
+        document.querySelector('.btn-secondary').addEventListener('click', updateStats);
+        document.querySelector('.btn').addEventListener('click', addResult);
+
+        console.log('SportPro website loaded successfully!');
+    </script>
 </body>
 </html>
