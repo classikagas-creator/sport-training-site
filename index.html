@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportPro - Тренировки и Питание</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        
+        .header { 
+            background: #2c3e50; 
+            color: white; 
+            padding: 2rem; 
+            text-align: center; 
+        }
+        
+        .nav { 
+            background: #34495e; 
+            padding: 1rem; 
+            text-align: center; 
+        }
+        
+        .nav a { 
+            color: white; 
+            text-decoration: none; 
+            margin: 0 1rem; 
+            padding: 0.5rem 1rem; 
+        }
+        
+        .nav a:hover { background: #3498db; border-radius: 5px; }
+        
+        .container { 
+            max-width: 800px; 
+            margin: 2rem auto; 
+            padding: 0 1rem; 
+        }
+        
+        .card { 
+            background: white; 
+            padding: 1.5rem; 
+            margin-bottom: 1rem; 
+            border-radius: 10px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+        }
+        
+        .exercise { border-left: 4px solid #3498db; }
+        .nutrition { border-left: 4px solid #e74c3c; }
+        .progress { border-left: 4px solid #2ecc71; }
+        
+        h2 { color: #2c3e50; margin-bottom: 1rem; }
+        h3 { color: #3498db; margin: 1rem 0 0.5rem 0; }
+        
+        ul { padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏋️ SportPro</h1>
+        <p>Твой персональный тренер</p>
+    </div>
+    
+    <div class="nav">
+        <a href="#home">Главная</a>
+        <a href="#workout">Тренировки</a>
+        <a href="#nutrition">Питание</a>
+        <a href="#progress">Прогресс</a>
+    </div>
+    
+    <div class="container">
+        <div id="home">
+            <div class="card">
+                <h2>Добро пожаловать!</h2>
+                <p>Это ваш персональный сайт для тренировок на турнике, брусьях и отжиманий.</p>
+            </div>
+        </div>
+        
+        <div id="workout">
+            <div class="card exercise">
+                <h2>💪 Программа Тренировок</h2>
+                
+                <h3>Турник</h3>
+                <ul>
+                    <li>Подтягивания широким хватом - 4х8-12</li>
+                    <li>Подтягивания обратным хватом - 4х8-12</li>
+                    <li>Подъем ног в висе - 3х15-20</li>
+                </ul>
+                
+                <h3>Брусья</h3>
+                <ul>
+                    <li>Отжимания на брусьях - 4х10-15</li>
+                    <li>Уголок на брусьях - 3х30 сек</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="nutrition">
+            <div class="card nutrition">
+                <h2>🍎 Питание и БАДы</h2>
+                
+                <h3>Дневной рацион</h3>
+                <ul>
+                    <li><strong>Завтрак:</strong> Овсянка + банан + протеин</li>
+                    <li><strong>Обед:</strong> Гречка + куриная грудка + овощи</li>
+                    <li><strong>Ужин:</strong> Рыба + салат + авокадо</li>
+                </ul>
+                
+                <h3>Спортивные добавки</h3>
+                <ul>
+                    <li>Сывороточный протеин - после тренировки</li>
+                    <li>Креатин - 5г в день</li>
+                    <li>BCAA - во время тренировки</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="progress">
+            <div class="card progress">
+                <h2>📊 Мой Прогресс</h2>
+                <p><strong>Подтягивания:</strong> 42 повторения</p>
+                <p><strong>Отжимания на брусьях:</strong> 35 повторений</p>
+                <p><strong>Вес:</strong> 75.5 кг</p>
+                <p><strong>Тренировок:</strong> 28 дней</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
